@@ -103,3 +103,32 @@ confirmation) and beats it by 9–15 points of score when alts lag or fall.
 
 Reproduce: `python3 backtest.py` (needs the kit dataset; pass `--kit` to
 point elsewhere).
+
+## v2 (2026-12-10, pre-deadline revision)
+
+Parameter revision after a two-seed-set sweep (seeds 11–40 for selection,
+41–80 held out for validation, plus trend-flip regimes): faster trend frame
+(EMA 8/24, 4h/1.5h momentum, 6h warmup), trend bar +1.8%, vol-scaled sizes
+20–50% (risk budget 0.13%), hard stop −4%, time stop 144 steps, entries
+allowed to step 268. Exit logic, breadth gate, drawdown brakes and the
+washout entry are unchanged.
+
+| test | v1 (entry 01a24c21) | v2 |
+| --- | ---: | ---: |
+| practice score | 1.0075 (F 1.0251, DD 1.72%, 9 trades) | **1.0169 (F 1.0327, DD 1.53%, 10 trades)** |
+| practice, fees doubled | 1.0009 | **1.0039** |
+| practice first 144 | 0.9868 | 0.9827 |
+| practice last 144 | 1.0166 | **1.0253** |
+| synthetic mean, seeds 11–40 (7 regimes) | 0.9603 | **0.9708** |
+| synthetic mean, seeds 41–80 (held out) | 0.9583 | **0.9748** |
+| trend-flip regimes mean (held out) | 0.9745 | 0.9699 |
+| worst synthetic seed (all sets) | 0.8838 | **0.9038** |
+
+Held-out regime means (v2 vs v1): alt bull 0.980/0.980, alt bear
+0.951/0.963, BTC melt-up 0.949/0.957, chop 0.952/0.945, whipsaw
+1.023/0.920, crash-bounce 1.015/0.984, flat 0.955/0.959. v2 gives back
+about a point in steady alt-down regimes and gains in choppy and
+crash-recovery regimes; parameter perturbations (momentum bar 1.6%/2.0%,
+EMA 9/27, size cap 45%) stay within ±0.003 of the v2 aggregates — no
+cliff. Simulator and official grader agree as before (see grade-local
+run for v2 in the resubmission brief).

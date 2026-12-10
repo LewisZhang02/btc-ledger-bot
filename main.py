@@ -44,8 +44,8 @@ VOL_WIN = 24
 HIGH_WIN = 48            # 12h high for washout depth
 
 DEFAULT_PARAMS = {
-    "min_hist": 24,
-    "trend_min_mom": 0.015,      # 8h momentum at least +1.5%
+    "min_hist": 16,
+    "trend_min_mom": 0.018,      # 4h momentum at least +1.8%
     "trend_min_short": -0.002,
     "max_extension": 0.040,      # close at most 4% above the slow EMA
     "max_vol": 0.0065,
@@ -53,17 +53,17 @@ DEFAULT_PARAMS = {
     "wash_min_short": 0.004,
     "washout_enabled": True,
     "trend_enabled": True,
-    "risk_budget": 0.0010,       # size%% = 100 * risk_budget / vol, clamped
+    "risk_budget": 0.0013,       # size%% = 100 * risk_budget / vol, clamped
     "size_min": 20,
-    "size_max": 40,
+    "size_max": 50,
     "washout_size_mult": 0.7,
     "pyramid_gain": 0.015,       # add 20% when up 1.5% with trend intact
     "pyramid_pct": 20,
-    "hard_stop": 0.030,
+    "hard_stop": 0.040,
     "trail_min": 0.030,
     "trail_max": 0.045,
     "trail_vol_mult": 6.5,
-    "time_stop_steps": 96,
+    "time_stop_steps": 144,
     "time_stop_min_gain": 0.003,
     "lock_gain": 0.035,
     "cooldown_steps": 10,
@@ -73,13 +73,13 @@ DEFAULT_PARAMS = {
     "dd_hard": 0.030,
     "max_adds": 2,
     "breadth_min": 3,            # assets above slow EMA needed for trend entries
-    "last_entry_step": 252,
+    "last_entry_step": 268,
     "flatten_step": 284,
     "force_trade_step": 232,
-    "ema_fast": 12,
-    "ema_slow": 48,
-    "mom_long_win": 32,
-    "mom_short_win": 8,
+    "ema_fast": 8,
+    "ema_slow": 24,
+    "mom_long_win": 16,
+    "mom_short_win": 6,
     "entry_confirm": 2,          # consecutive qualifying closes before entry
     "exit_confirm": 2,           # consecutive trend-break closes before exit
     "cooldown_loss_steps": 16,
